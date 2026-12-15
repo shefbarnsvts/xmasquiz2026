@@ -1,5 +1,5 @@
 /* Christmas Cracker Quiz: host. Runs the game on the presenter's laptop.
-   Phones connect straight to this page over WebRTC (PeerJS). The host holds the answers and the scores,
+   Phones reach this page through public MQTT relays (see transport.js). The host holds the answers and the scores,
    so phones never receive the correct answer until the reveal. */
 (function () {
   'use strict';
@@ -75,14 +75,14 @@
     code = (!forceNew && store('cq-host-code')) || newCode();
     store('cq-host-code', code);
     joinUrl = new URL('play.html#' + code, location.href).href;
-    netNote = 'Connecting to the matchmaking server...';
+    netNote = 'Connecting to the quiz relays...';
     lastKey = ''; render();
     try {
       peer = new window.Peer(PREFIX + code);
     } catch (e) { setStatus('Could not start networking: ' + e.message); return; }
     peer.on('open', function () { netNote = ''; setStatus(''); lastKey = ''; render(); });
     peer.on('connection', setupConn);
-    peer.on('disconnected', function () { setStatus('Lost the matchmaking server. Reconnecting...'); try { peer.reconnect(); } catch (e) { /* ignore */ } });
+    peer.on('disconnected', function () { setStatus('Lost the quiz relays. Reconnecting...'); try { peer.reconnect(); } catch (e) { /* ignore */ } });
     peer.on('error', function (e) {
       if (e.type === 'unavailable-id') { setTimeout(function () { startPeer(true); }, 400); return; }
       if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') setStatus('Network problem (' + e.type + '). Check the laptop is online.');
@@ -451,6 +451,6 @@
   });
   setInterval(tick, 250);
   render();
-  if (!window.Peer) setStatus('Could not load the networking library (PeerJS). Check the laptop is online.');
+  if (!window.Peer) setStatus('Could not load the networking library. Check the laptop is online.');
   else startPeer(false);
 })();

@@ -1,4 +1,4 @@
-/* Christmas Cracker Quiz: delegate phone. Connects to the host page over WebRTC (PeerJS).
+/* Christmas Cracker Quiz: delegate phone. Connects to the host page through public MQTT relays (see transport.js).
    This file never sees the answers: the host sends the correct option only at the reveal. */
 (function () {
   'use strict';

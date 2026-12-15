@@ -16,6 +16,7 @@
   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
     <button id="btnNext" class="btn main" type="button" disabled>Start quiz</button>
     <span class="hint">Space or right arrow also advances</span>
+    <span id="relay" class="hint"></span>
   </div>
   <details>
     <summary>Host tools</summary>
@@ -25,7 +26,7 @@
     </div>
   </details>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="transport.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="questions.js"></script>
 <script src="host.js"></script>
